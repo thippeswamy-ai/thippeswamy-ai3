@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Department Navigation</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+h2{
+margin-top:30px;
+}
+
+/* Buttons */
+
+button{
+padding:12px 20px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#007bff;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#0056b3;
+transform:scale(1.1);
+}
+
+/* Image */
+
+img{
+width:800px;
+height:800px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.3);
+margin-left: auto;
+margin-right: auto;
+}
+
+#nextBtn{
+background:green;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Select Department</h2>
+
+<button onclick="startNavigation('cse')">CSE</button>
+<button onclick="startNavigation('economics')">economics</button>
+<button onclick="startNavigation('jkc')">jkc</button>
+<button onclick="startNavigation('stastics')">stastics</button>
+<div>
+<img id="navImage" style="display:none">
+<br>
+<button id="prevBtn" onclick="prevImage()" style="display:none;background:green">⬅ Previous</button>
+<button id="nextBtn" onclick="nextImage()" style="display:none">Next ➜</button>
+</div>
+
+<script>
+
+let currentIndex=0;
+let currentDept="";
+
+/* Images for each department */
+
+let navigationImages={
+
+cse:["E:/thippeswamy/html/image/cse2.jpeg",
+"E:/thippeswamy/html/image/cs4.png",
+"E:/thippeswamy/html/image/cse4.png",
+"E:/thippeswamy/html/image/cse5.png",
+"E:/thippeswamy/html/image/cse6.png"
+
+],
+economics:["E:/thippeswamy/html/image/cse2.jpeg",
+"E:/thippeswamy/html/image/jkc2.png",
+"E:/thippeswamy/html/image/jkc3.jpeg"
+
+
+],
+jkc:["E:/thippeswamy/html/image/cse2.jpeg",
+"E:/thippeswamy/html/image/jkc2.png",
+"E:/thippeswamy/html/image/jkc3.jpeg",
+"E:/thippeswamy/html/image/jkc3.png"
+],
+stastics:["E:/thippeswamy/html/image/cse2.jpeg",
+"E:/thippeswamy/html/image/jkc2.png",
+"E:/thippeswamy/html/image/stastics3.png",
+"E:/thippeswamy/html/image/stastics4.png",
+"E:/thippeswamy/html/image/ststics5.png",
+"E:/thippeswamy/html/image/stastics6.png"
+
+]
+
+};
+
+/* Voice messages for navigation */
+
+let navigationVoice={
+
+cse:[
+"turn left go forword for 100 stps towards rusha building",
+"turn right",
+"go straight on 50 steps towards the building ",
+"turn side enter into the rusha bulding and claimb the steps",
+"this is the CS department and ai department "
+],
+economics:[ "Turn left, Go straight for 80 steps.",
+"Turn right; you will see the JKC board on the wall of the building",
+"Enter into the building, On the right side, you will find the entrance to the Economics Department."
+
+],
+jkc:[
+    "Turn left, Go straight for 80 steps.",
+    "Turn right; you will see the JKC board on the wall of the building",
+    "Enter into the building, On the right side, you will find the entrance to the Economics Department.",
+    "After entering the Economics Department, the JKC Department is on the left side."
+
+],
+stastics:[
+      "Turn left, Go straight for 80 steps.",
+      "Turn right; you will see the  department stastics board on the wall of the building",
+      "turn left",
+    "you will see the steps",
+    "climb the upstaries ",
+    "entering into the first floor of bulding you will see the stastic department"
+
+]
+
+};
+
+
+/* Start navigation */
+
+function startNavigation(dept){
+
+currentDept=dept;
+currentIndex=0;
+
+document.getElementById("navImage").src=navigationImages[dept][0];
+document.getElementById("navImage").style.display="block";
+document.getElementById("prevBtn").style.display="inline-block";
+document.getElementById("nextBtn").style.display="inline-block";
+
+speak(navigationVoice[dept][0]);
+
+}
+
+function prevImage(){
+
+if(currentIndex > 0){
+
+currentIndex--;
+
+document.getElementById("navImage").src = navigationImages[currentDept][currentIndex];
+
+speak(navigationVoice[currentDept][currentIndex]);
+
+}else{
+
+alert("This is the first step");
+
+}
+
+}
+
+
+/* Next navigation step */
+
+function nextImage(){
+
+currentIndex++;
+
+if(currentIndex < navigationImages[currentDept].length){
+
+document.getElementById("navImage").src=navigationImages[currentDept][currentIndex];
+
+speak(navigationVoice[currentDept][currentIndex]);
+
+}else{
+
+speak("You have reached your destination");
+
+alert("Destination Reached");
+
+}
+
+}
+
+
+/* Voice function */
+
+function speak(text){
+
+let speech=new SpeechSynthesisUtterance(text);
+speech.lang="en-US";
+speechSynthesis.speak(speech);
+
+}
+
+</script>
+
+</body>
+</html>
